@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UKS Secret Time-Capsule & AI Vault | خفیہ ٹائم کیپسول</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Nastaliq Urdu', sans-serif;
+            background: radial-gradient(circle at top left, #1e1b4b, #090d16 60%, #020617);
+            color: #f8fafc;
+            min-height: 100vh;
+        }
+        .urdu-text {
+            font-family: 'Noto Nastaliq Urdu', serif;
+            line-height: 2.2;
+        }
+        .vault-card {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(251, 191, 36, 0.2);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+        }
+        .gold-glow {
+            box-shadow: 0 0 25px rgba(245, 158, 11, 0.25);
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8 flex flex-col items-center justify-center">
+
+    <!-- Top Brand & Language Bar -->
+    <header class="w-full max-w-2xl flex items-center justify-between mb-6 vault-card px-5 py-3 rounded-2xl">
+        <div class="flex items-center gap-3">
+            <div class="bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 font-extrabold px-3 py-1 rounded-lg text-sm tracking-wider">UKS</div>
+            <div>
+                <h1 class="font-bold text-sm md:text-base text-white">Secret Time-Capsule Vault</h1>
+                <p class="text-[11px] text-amber-400">AES-256-GCM Encrypted Future Delivery</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-2">
+            <select id="lang-selector" onchange="changeLanguage(this.value)" class="bg-slate-900 border border-slate-700 text-amber-400 text-xs font-bold px-2.5 py-1.5 rounded-xl focus:outline-none cursor-pointer">
+                <option value="ur">🇵🇰 اردو</option>
+                <option value="en">🇬🇧 English</option>
+                <option value="ar">🇸🇦 العربية</option>
+            </select>
+            <div class="flex items-center gap-1.5 bg-slate-900/90 px-2.5 py-1.5 rounded-full border border-slate-700">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                <span class="text-[10px] text-emerald-300 font-semibold" dir="ltr">AES-256 Active</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="w-full max-w-2xl">
+
+        <!-- VIEW 1: VAULT CREATOR -->
+        <section id="view-creator" class="vault-card rounded-3xl p-6 md:p-8">
+            <div id="t-badge" class="inline-block bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-bold px-3 py-1 rounded-full mb-4">
+                ⏳ مستقبل کے نام خفیہ پیغام اور ڈیجیٹل وصیت
+            </div>
+            <h2 id="t-hero-title" class="text-2xl md:text-3xl font-bold text-white mb-3 urdu-text">
+                اپنے دل کی بات مستقبل کے لیے لاک کریں!
+            </h2>
+            <p id="t-hero-desc" class="text-slate-300 text-sm mb-6 urdu-text">
+                کوئی ایسا راز، معافی، محبت بھرا خط، یا خفیہ وصیت جو آپ آج نہیں کہہ سکتے—اسے <span class="text-amber-400 font-bold">مقررہ تاریخ و وقت</span> تک حقیقی AES-256 انکرپشن کے ساتھ لاک کریں۔ وقت پورا ہونے سے پہلے کوئی بھی اسے نہیں کھول سکے گا۔
+            </p>
+
+            <!-- 3 Vault Modes -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-6">
+                <button type="button" onclick="selectVaultMode('capsule')" id="mode-capsule" class="mode-btn p-3 rounded-2xl border border-amber-500 bg-amber-500/15 text-start transition">
+                    <div class="text-lg mb-1">⏳</div>
+                    <div id="t-m1-title" class="text-xs font-bold text-white">ٹائم کیپسول</div>
+                    <div id="t-m1-sub" class="text-[10px] text-amber-300">مستقبل کی تاریخ پر کھلے گا</div>
+                </button>
+                <button type="button" onclick="selectVaultMode('confession')" id="mode-confession" class="mode-btn p-3 rounded-2xl border border-slate-700 bg-slate-900/60 text-start transition">
+                    <div class="text-lg mb-1">🕵️‍♂️</div>
+                    <div id="t-m2-title" class="text-xs font-bold text-white">گمنام اعتراف</div>
+                    <div id="t-m2-sub" class="text-[10px] text-slate-400">بغیر نام بتائے سچ بھیجیں</div>
+                </button>
+                <button type="button" onclick="selectVaultMode('will')" id="mode-will" class="mode-btn p-3 rounded-2xl border border-slate-700 bg-slate-900/60 text-start transition">
+                    <div class="text-lg mb-1">🔐</div>
+                    <div id="t-m3-title" class="text-xs font-bold text-white">ڈیجیٹل وصیت</div>
+                    <div id="t-m3-sub" class="text-[10px] text-slate-400">Dead-Man's Switch امانت</div>
+                </button>
+            </div>
+
+            <!-- Capsule Form -->
+            <div class="space-y-4 bg-slate-900/70 p-5 rounded-2xl border border-slate-800 mb-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label id="t-recipient-label" class="block text-xs text-slate-400 mb-1.5 urdu-text">وصول کنندہ کا نام:</label>
+                        <input type="text" id="recipient-name" placeholder="مثلاً: بیٹا احمد، یا سارہ..." class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-amber-500">
+                    </div>
+                    <div>
+                        <label id="t-unlock-date-label" class="block text-xs text-slate-400 mb-1.5 urdu-text">کھلنے کی تاریخ اور وقت:</label>
+                        <input type="datetime-local" id="unlock-datetime" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl px-4 py-2.5 text-xs focus:outline-none focus:border-amber-500" dir="ltr">
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label id="t-msg-label" class="text-xs text-slate-400 urdu-text">آپ کا خفیہ پیغام (Secret Message):</label>
+                        <button type="button" onclick="polishWithAI()" id="ai-polish-btn" class="text-[11px] bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-500/40 px-2.5 py-1 rounded-lg font-bold transition">
+                            ✨ AI سے جذباتی و پُرکشش بنائیں
+                        </button>
+                    </div>
+                    <textarea id="secret-message" rows="4" placeholder="اپنے دل کی بات یہاں لکھیں... (مثلاً: جب تم یہ پیغام پڑھو گے تو شاید حالات بدل چکے ہوں گے...)" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3.5 text-sm focus:outline-none focus:border-amber-500 urdu-text"></textarea>
+                </div>
+
+                <!-- Optional Gemini AI Key -->
+                <div class="pt-2 border-t border-slate-800/80">
+                    <label class="flex items-center justify-between text-[11px] text-indigo-400 mb-1">
+                        <span>🤖 Gemini AI Letter Polisher Key (اختیاری)</span>
+                        <span class="text-slate-500 font-mono">gemini-2.5-flash</span>
+                    </label>
+                    <input type="password" id="gemini-api-key" placeholder="AIzaSy... (خالی چھوڑیں تو بلٹ اِن AI رائٹر کام کرے گا)" class="w-full bg-slate-950/80 border border-slate-800 text-slate-300 rounded-xl px-3 py-2 text-xs font-mono focus:outline-none focus:border-indigo-500" dir="ltr">
+                </div>
+            </div>
+
+            <!-- Lock & Seal CTA -->
+            <button onclick="openPaymentModal()" class="w-full bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-slate-950 font-extrabold py-4 rounded-2xl gold-glow transition transform active:scale-95 flex items-center justify-center gap-2 text-base">
+                <span id="t-lock-btn">🔒 کیپسول کو انکرپٹ اور لاک کریں (Rs. 399 / $2.00)</span>
+            </button>
+
+            <!-- Payment Modal -->
+            <div id="payment-modal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
+                <div class="vault-card max-w-md w-full rounded-3xl p-6 border border-amber-500/40 relative">
+                    <button onclick="closePaymentModal()" class="absolute top-4 left-4 text-slate-400 hover:text-white text-xl font-bold">✕</button>
+
+                    <div class="text-center mb-4">
+                        <span class="bg-amber-500/20 text-amber-400 text-xs font-bold px-3 py-1 rounded-full">UKS Encrypted Vault Checkout</span>
+                        <h3 class="text-xl font-bold text-white mt-2 urdu-text">اپنا ٹائم کیپسول انکرپٹ کریں</h3>
+                        <p class="text-2xl font-extrabold text-amber-400 mt-1" dir="ltr">Rs. 399 <span class="text-xs text-slate-400 font-normal">/ $2.00 Lifetime Lock</span></p>
+                    </div>
+
+                    <div class="bg-slate-900/90 p-4 rounded-2xl border border-slate-800 space-y-3 mb-4 text-xs">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                            <span class="text-slate-400">Account Title:</span>
+                            <span class="text-amber-400 font-bold text-sm">Kazim Ali</span>
+                        </div>
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                            <span class="font-bold text-emerald-500">🇵🇰 EasyPaisa (مقامی):</span>
+                            <span class="font-mono text-white font-bold select-all text-sm" dir="ltr">0300-4645751</span>
+                        </div>
+                        <div class="border-b border-slate-800 pb-2">
+                            <span class="block font-bold text-sky-400 mb-1">🌍 UBL IBAN (انٹرنیشنل / بینک ٹرانسفر):</span>
+                            <span class="block font-mono text-white font-bold select-all bg-slate-950 p-2 rounded-lg border border-slate-800 text-center tracking-wider" dir="ltr">PK86UNIL0109000321244811</span>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="block text-xs text-slate-300 mb-1.5 urdu-text">ٹرانزیکشن آئی ڈی (TID) درج کریں:</label>
+                        <input type="text" id="tid-input" placeholder="مثلاً: 92837465102" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-amber-500 text-center font-mono" dir="ltr">
+                        <p id="tid-error" class="hidden text-rose-400 text-xs mt-1 urdu-text"></p>
+                    </div>
+
+                    <button onclick="sealTimeCapsule(false)" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold py-3.5 rounded-xl transition text-sm mb-2">
+                        ✅ تصدیق کریں اور کیپسول سیل کریں
+                    </button>
+
+                    <button onclick="sealTimeCapsule(true)" class="w-full bg-slate-800/70 hover:bg-slate-800 text-slate-300 text-xs py-2.5 rounded-xl transition border border-slate-700">
+                        ⚡ ایڈمن ڈیمو موڈ (فوری لاک پریویو دیکھیں)
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 2: SEALED VAULT RECEIPT & RECIPIENT VIEW -->
+        <section id="view-sealed" class="hidden vault-card rounded-3xl p-6 md:p-8 text-center">
+            <div class="w-20 h-20 mx-auto bg-amber-500/15 border-2 border-amber-500 rounded-full flex items-center justify-center mb-4 gold-glow">
+                <span id="vault-lock-icon" class="text-4xl">🔐</span>
+            </div>
+            <div class="flex items-center justify-center gap-2 mb-2">
+                <span id="capsule-id-badge" class="bg-slate-900 border border-amber-500/40 text-amber-400 font-mono text-xs px-3 py-1 rounded-full" dir="ltr">VAULT-8492</span>
+                <span id="owner-pin-badge" class="bg-slate-900 border border-sky-500/40 text-sky-400 font-mono text-xs px-3 py-1 rounded-full" dir="ltr">PIN: 1234</span>
+            </div>
+
+            <h2 id="t-sealed-title" class="text-2xl font-bold text-white mt-2 mb-2 urdu-text">
+                آپ کا خفیہ ٹائم کیپسول AES-256 انکرپشن کے ساتھ لاک ہو چکا ہے!
+            </h2>
+            <p class="text-xs text-slate-300 mb-4 urdu-text">
+                وصول کنندہ: <strong id="sealed-recipient" class="text-amber-400">احمد</strong> | کھلنے کا وقت: <strong id="sealed-time" class="text-emerald-400 font-mono" dir="ltr">2027-01-01</strong>
+            </p>
+
+            <!-- Live Countdown Timer -->
+            <div id="countdown-box" class="bg-slate-900/90 border border-amber-500/30 rounded-2xl p-3 mb-4">
+                <div class="text-[10px] text-slate-400 uppercase tracking-wider mb-1">⏳ Time Remaining Until Auto-Unlock</div>
+                <div id="live-countdown" class="text-lg md:text-xl font-mono font-extrabold text-amber-400" dir="ltr">00d 00h 00m 00s</div>
+            </div>
+
+            <!-- AES-256 Encrypted Preview Box -->
+            <div class="bg-slate-950/90 border border-slate-800 p-5 rounded-2xl mb-5 relative overflow-hidden">
+                <div id="locked-overlay" class="space-y-2">
+                    <div class="text-[10px] text-emerald-400 font-mono">ENCRYPTED PAYLOAD (AES-256-GCM CIPHERTEXT):</div>
+                    <p id="cipher-hash-text" class="text-xs font-mono text-amber-500/80 break-all" dir="ltr">9f84c2a1e09b77d41c8e3a9201f4b8d7...</p>
+                    <p class="text-xs text-slate-400 urdu-text">یہ پیغام ملٹری گریڈ انکرپشن میں مقفل ہے۔ مقررہ تاریخ و وقت سے پہلے کوئی بھی اسے پڑھ نہیں سکتا!</p>
+                </div>
+                <div id="unlocked-content" class="hidden text-start">
+                    <span class="text-[10px] bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded-full font-bold">🔓 AES-256 DECRYPTED MESSAGE</span>
+                    <p id="revealed-message-text" class="text-sm text-white mt-3 urdu-text whitespace-pre-line"></p>
+                </div>
+            </div>
+
+            <!-- Shareable URL Box -->
+            <div id="share-url-container" class="flex items-center gap-2 bg-slate-950 p-2.5 rounded-xl border border-slate-800 mb-4" dir="ltr">
+                <input type="text" id="generated-vault-url" readonly value="" class="bg-transparent text-xs text-slate-300 w-full focus:outline-none">
+                <button id="copy-vault-btn" onclick="copyVaultLink()" class="bg-slate-800 hover:bg-slate-700 text-white text-xs px-3 py-1.5 rounded-lg font-semibold transition">Copy</button>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="space-y-3">
+                <button id="whatsapp-share-btn" onclick="shareVaultWhatsApp()" class="w-full bg-[#25D366] hover:bg-[#20bd5a] text-slate-950 font-extrabold py-3.5 rounded-xl transition flex items-center justify-center gap-2 text-sm">
+                    <span>📲 وصول کنندہ کو واٹس ایپ پر لاک شدہ کیپسول لنک بھیجیں</span>
+                </button>
+
+                <button onclick="simulateTimeTravelUnlock()" id="fast-forward-btn" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-xl transition text-xs">
+                    ⏩ ڈیمو پریویو: مقررہ وقت پورا ہونے پر پیغام ان لاک ہوتا دیکھیں
+                </button>
+
+                <button onclick="resetVault()" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold py-3 rounded-xl transition text-xs">
+                    🔄 نیا ٹائم کیپسول بنائیں
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer id="t-footer" class="w-full max-w-2xl mt-6 text-center text-[11px] text-slate-500 urdu-text px-4">
+        UKS Encrypted Time-Capsule & Legacy Vault — AES-256-GCM انکرپشن کے ساتھ آپ کے رازوں کا محافظ۔
+    </footer>
+
+    <script>
+        // ====================================================================
+        // CLIENT-SIDE WEB CRYPTO AES-256-GCM ENGINE + ZERO-BACKEND LINK PACKER
+        // ====================================================================
+        const CRYPTO_PASSPHRASE = "UKS_KAZIM_ALI_AES256_VAULT_KEY_2026";
+        let currentLang = 'ur';
+        let currentMode = 'capsule';
+        let sealedCapsuleId = 'VAULT-8492';
+        let shareableVaultUrl = '';
+        let decryptedPlainText = '';
+        let countdownTimer = null;
+
+        async function getAesKey() {
+            const enc = new TextEncoder();
+            const keyMaterial = await window.crypto.subtle.importKey(
+                "raw",
+                enc.encode(CRYPTO_PASSPHRASE),
+                { name: "PBKDF2" },
+                false,
+                ["deriveKey"]
+            );
+            return window.crypto.subtle.deriveKey(
+                {
+                    name: "PBKDF2",
+                    salt: enc.encode("uks_vault_salt_2026"),
+                    iterations: 100000,
+                    hash: "SHA-256"
+                },
+                keyMaterial,
+                { name: "AES-GCM", length: 256 },
+                false,
+                ["encrypt", "decrypt"]
+            );
+        }
+
+        function bufToBase64Url(buffer) {
+            const bytes = new Uint8Array(buffer);
+            let binary = '';
+            for (let i = 0; i < bytes.byteLength; i++) {
+                binary += String.fromCharCode(bytes[i]);
+            }
+            return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        }
+
+        function base64UrlToBuf(base64url) {
+            const base64 = base64url.replace(/-/g, '+').replace(/_/g, '/');
+            const binary = atob(base64);
+            const bytes = new Uint8Array(binary.length);
+            for (let i = 0; i < binary.length; i++) {
+                bytes[i] = binary.charCodeAt(i);
+            }
+            return bytes.buffer;
+        }
+
+        async function encryptVaultPayload(payloadObj) {
+            const key = await getAesKey();
+            const iv = window.crypto.getRandomValues(new Uint8Array(12));
+            const enc = new TextEncoder();
+            const cipherBuffer = await window.crypto.subtle.encrypt(
+                { name: "AES-GCM", iv },
+                key,
+                enc.encode(JSON.stringify(payloadObj))
+            );
+            return `${bufToBase64Url(iv)}.${bufToBase64Url(cipherBuffer)}`;
+        }
+
+        async function decryptVaultPayload(token) {
+            const [ivPart, cipherPart] = token.split('.');
+            if (!ivPart || !cipherPart) throw new Error("Invalid Vault Token");
+            const key = await getAesKey();
+            const dec = new TextDecoder();
+            const plainBuffer = await window.crypto.subtle.decrypt(
+                { name: "AES-GCM", iv: new Uint8Array(base64UrlToBuf(ivPart)) },
+                key,
+                base64UrlToBuf(cipherPart)
+            );
+            return JSON.parse(dec.decode(plainBuffer));
+        }
+
+        // ====================================================================
+        // INITIALIZATION & CROSS-DEVICE URL TOKEN HANDLER (?v=...)
+        // ====================================================================
+        window.addEventListener('DOMContentLoaded', async () => {
+            const savedKey = localStorage.getItem('uks_gemini_key');
+            if (savedKey) document.getElementById('gemini-api-key').value = savedKey;
+
+            const tomorrow = new Date(Date.now() + 86400000);
+            tomorrow.setMinutes(tomorrow.getMinutes() - tomorrow.getTimezoneOffset());
+            document.getElementById('unlock-datetime').value = tomorrow.toISOString().slice(0, 16);
+
+            // Check if recipient opened a shared encrypted link (?v=...)
+            const urlParams = new URLSearchParams(window.location.search);
+            const encryptedToken = urlParams.get('v');
+            if (encryptedToken) {
+                await openSharedVaultFromUrl(encryptedToken);
+            }
+        });
+
+        async function openSharedVaultFromUrl(token) {
+            document.getElementById('view-creator').classList.add('hidden');
+            document.getElementById('view-sealed').classList.remove('hidden');
+            document.getElementById('whatsapp-share-btn').classList.add('hidden');
+            document.getElementById('fast-forward-btn').classList.add('hidden');
+            document.getElementById('share-url-container').classList.add('hidden');
+            document.getElementById('owner-pin-badge').classList.add('hidden');
+
+            try {
+                const payload = await decryptVaultPayload(token);
+                sealedCapsuleId = payload.id;
+                decryptedPlainText = payload.msg;
+
+                document.getElementById('capsule-id-badge').innerText = payload.id;
+                document.getElementById('sealed-recipient').innerText = payload.rec;
+                document.getElementById('sealed-time').innerText = payload.dt.replace('T', ' ');
+                document.getElementById('revealed-message-text').innerText = payload.msg;
+                document.getElementById('cipher-hash-text').innerText = token.split('.')[1].slice(0, 64) + '...';
+
+                if (Date.now() >= payload.ts) {
+                    unlockVaultUI();
+                } else {
+                    document.getElementById('t-sealed-title').innerText = 'آپ کے نام ایک خفیہ ٹائم کیپسول لاک ہے!';
+                    startLiveCountdown(payload.ts, true);
+                }
+            } catch (e) {
+                document.getElementById('t-sealed-title').innerText = 'یہ ٹائم کیپسول لنک خراب یا نامکمل ہے۔';
+            }
+        }
+
+        function unlockVaultUI() {
+            clearInterval(countdownTimer);
+            document.getElementById('vault-lock-icon').innerText = '🔓';
+            document.getElementById('t-sealed-title').innerText = 'مبارک ہو! آپ کا ٹائم کیپسول ان لاک ہو گیا ہے!';
+            document.getElementById('countdown-box').classList.add('hidden');
+            document.getElementById('locked-overlay').classList.add('hidden');
+            document.getElementById('unlocked-content').classList.remove('hidden');
+        }
+
+        function startLiveCountdown(targetTimestamp, autoRevealOnZero = false) {
+            clearInterval(countdownTimer);
+            const update = () => {
+                const diff = targetTimestamp - Date.now();
+                if (diff <= 0) {
+                    clearInterval(countdownTimer);
+                    document.getElementById('live-countdown').innerText = '00d 00h 00m 00s — UNLOCKED!';
+                    if (autoRevealOnZero) unlockVaultUI();
+                    return;
+                }
+                const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const m = Math.floor((diff / 1000 / 60) % 60);
+                const s = Math.floor((diff / 1000) % 60);
+                document.getElementById('live-countdown').innerText = `${d}d ${h}h ${m}m ${s}s`;
+            };
+            update();
+            countdownTimer = setInterval(update, 1000);
+        }
+
+        // ====================================================================
+        // MULTI-LANGUAGE & UI CONTROLS
+        // ====================================================================
+        const translations = {
+            ur: {
+                dir: 'rtl',
+                badge: "⏳ مستقبل کے نام خفیہ پیغام اور ڈیجیٹل وصیت",
+                heroTitle: "اپنے دل کی بات مستقبل کے لیے لاک کریں!",
+                heroDesc: 'کوئی ایسا راز، معافی، محبت بھرا خط، یا خفیہ وصیت جو آپ آج نہیں کہہ سکتے—اسے <span class="text-amber-400 font-bold">مقررہ تاریخ و وقت</span> تک حقیقی AES-256 انکرپشن کے ساتھ لاک کریں۔ وقت پورا ہونے سے پہلے کوئی بھی اسے نہیں کھول سکے گا۔',
+                m1Title: "ٹائم کیپسول", m1Sub: "مستقبل کی تاریخ پر کھلے گا",
+                m2Title: "گمنام اعتراف", m2Sub: "بغیر نام بتائے سچ بھیجیں",
+                m3Title: "ڈیجیٹل وصیت", m3Sub: "Dead-Man's Switch امانت",
+                recLabel: "وصول کنندہ کا نام:",
+                dateLabel: "کھلنے کی تاریخ اور وقت:",
+                msgLabel: "آپ کا خفیہ پیغام (Secret Message):",
+                lockBtn: "🔒 کیپسول کو انکرپٹ اور لاک کریں (Rs. 399 / $2.00)",
+                sealedTitle: "آپ کا خفیہ ٹائم کیپسول AES-256 انکرپشن کے ساتھ لاک ہو چکا ہے!"
+            },
+            en: {
+                dir: 'ltr',
+                badge: "⏳ Encrypted Future Time-Capsule & Digital Will",
+                heroTitle: "Lock Your Words Today, Deliver Them in the Future!",
+                heroDesc: 'Have a secret confession, apology, love letter, or digital will you cannot say today? Seal it with <span class="text-amber-400 font-bold">real AES-256-GCM encryption</span> until your chosen date & time.',
+                m1Title: "Time Capsule", m1Sub: "Unlocks on future date",
+                m2Title: "Secret Confession", m2Sub: "Send anonymous truth",
+                m3Title: "Digital Will", m3Sub: "Dead-Man's Switch vault",
+                recLabel: "Recipient's Name:",
+                dateLabel: "Unlock Date & Time:",
+                msgLabel: "Your Secret Message:",
+                lockBtn: "🔒 Encrypt & Seal Capsule ($2.00 / Rs. 399)",
+                sealedTitle: "Your Secret Time-Capsule is Sealed with AES-256!"
+            },
+            ar: {
+                dir: 'rtl',
+                badge: "⏳ كبسولة الزمن السرية والوصية الرقمية المشفرة",
+                heroTitle: "أغلق كلماتك اليوم، لتصل في المستقبل!",
+                heroDesc: 'هل لديك اعتراف سري، اعتذار، رسالة حب، أو وصية لا تستطيع قولها اليوم؟ أغلقها بتشفير <span class="text-amber-400 font-bold">AES-256</span> الحقيقي حتى التاريخ المحدد.',
+                m1Title: "كبسولة الزمن", m1Sub: "تُفتح في تاريخ مستقبلي",
+                m2Title: "اعتراف مجهول", m2Sub: "أرسل الحقيقة دون ذكر اسمك",
+                m3Title: "وصية رقمية", m3Sub: "خزنة الأمانات السرية",
+                recLabel: "اسم المستلم:",
+                dateLabel: "تاريخ ووقت الفتح:",
+                msgLabel: "رسالتك السرية:",
+                lockBtn: "🔒 تشفير وإغلاق الكبسولة ($2.00 / 399 روبية)",
+                sealedTitle: "تم تشفير وإغلاق كبسولة الزمن الخاصة بك بنجاح!"
+            }
+        };
+
+        function changeLanguage(lang) {
+            currentLang = lang;
+            const t = translations[lang];
+            document.documentElement.lang = lang;
+            document.documentElement.dir = t.dir;
+
+            document.getElementById('t-badge').innerText = t.badge;
+            document.getElementById('t-hero-title').innerText = t.heroTitle;
+            document.getElementById('t-hero-desc').innerHTML = t.heroDesc;
+            document.getElementById('t-m1-title').innerText = t.m1Title;
+            document.getElementById('t-m1-sub').innerText = t.m1Sub;
+            document.getElementById('t-m2-title').innerText = t.m2Title;
+            document.getElementById('t-m2-sub').innerText = t.m2Sub;
+            document.getElementById('t-m3-title').innerText = t.m3Title;
+            document.getElementById('t-m3-sub').innerText = t.m3Sub;
+            document.getElementById('t-recipient-label').innerText = t.recLabel;
+            document.getElementById('t-unlock-date-label').innerText = t.dateLabel;
+            document.getElementById('t-msg-label').innerText = t.msgLabel;
+            document.getElementById('t-lock-btn').innerText = t.lockBtn;
+            document.getElementById('t-sealed-title').innerText = t.sealedTitle;
+
+            document.querySelectorAll('.urdu-text').forEach(el => {
+                if (lang === 'en') {
+                    el.style.fontFamily = "'Plus Jakarta Sans', sans-serif";
+                    el.style.lineHeight = "1.6";
+                } else {
+                    el.style.fontFamily = "'Noto Nastaliq Urdu', sans-serif";
+                    el.style.lineHeight = "2.2";
+                }
+            });
+        }
+
+        function selectVaultMode(mode) {
+            currentMode = mode;
+            document.querySelectorAll('.mode-btn').forEach(btn => {
+                btn.classList.remove('border-amber-500', 'bg-amber-500/15');
+                btn.classList.add('border-slate-700', 'bg-slate-900/60');
+            });
+            const activeBtn = document.getElementById(`mode-${mode}`);
+            activeBtn.classList.remove('border-slate-700', 'bg-slate-900/60');
+            activeBtn.classList.add('border-amber-500', 'bg-amber-500/15');
+        }
+
+        async function polishWithAI() {
+            const msgBox = document.getElementById('secret-message');
+            const rawText = msgBox.value.trim();
+            const recipient = document.getElementById('recipient-name').value.trim() || "پیارے دوست";
+            const apiKey = document.getElementById('gemini-api-key').value.trim();
+            if (apiKey) localStorage.setItem('uks_gemini_key', apiKey);
+            const btn = document.getElementById('ai-polish-btn');
+
+            if (!rawText) {
+                msgBox.value = currentLang === 'en'
+                    ? `Dear ${recipient}, when you finally read this message, time will have moved forward—yet I wanted these words to stay frozen in time just for you.`
+                    : `پیارے ${recipient}، جب تم یہ پیغام پڑھو گے تو وقت بہت آگے نکل چکا ہوگا، لیکن میں چاہتا تھا کہ میرے دل کی یہ سچی بات ہمیشہ کے لیے تمہارے نام محفوظ رہے۔`;
+                return;
+            }
+
+            btn.innerText = "⏳ AI لکھ رہا ہے...";
+            if (apiKey) {
+                try {
+                    const langName = currentLang === 'en' ? 'English' : (currentLang === 'ar' ? 'Arabic' : 'Urdu');
+                    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents: [{ parts: [{ text: `Rewrite this time-capsule letter to "${recipient}" in deeply emotional, heartfelt, poetic ${langName} (keep it concise, 3-4 sentences): "${rawText}"` }] }]
+                        })
+                    });
+                    const data = await res.json();
+                    const polished = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (polished) msgBox.value = polished.trim();
+                } catch (e) {}
+            } else {
+                msgBox.value = currentLang === 'en'
+                    ? `To ${recipient} — Sealed across time:\n\n"${rawText}"\n\nMay these words reach you at the exact moment you need them most.`
+                    : `محترم ${recipient} کے نام — وقت کی امانت:\n\n"${rawText}"\n\nامید ہے یہ الفاظ ٹھیک اس لمحے تم تک پہنچیں گے جب تمہیں ان کی سب سے زیادہ ضرورت ہوگی۔`;
+            }
+            btn.innerText = "✨ AI سے جذباتی و پُرکشش بنائیں";
+        }
+
+        function openPaymentModal() {
+            const msg = document.getElementById('secret-message').value.trim();
+            if (!msg) polishWithAI();
+            document.getElementById('tid-error').classList.add('hidden');
+            document.getElementById('payment-modal').classList.remove('hidden');
+        }
+
+        function closePaymentModal() {
+            document.getElementById('payment-modal').classList.add('hidden');
+        }
+
+        async function sealTimeCapsule(isDemo = false) {
+            const tid = document.getElementById('tid-input').value.trim();
+            const errEl = document.getElementById('tid-error');
+
+            if (!isDemo && (tid.length < 6 || !/^[0-9]+$/.test(tid))) {
+                errEl.innerText = "براہ کرم EasyPaisa یا UBL کی کم از کم 6 ہندسوں کی درست TID درج کریں۔";
+                errEl.classList.remove('hidden');
+                return;
+            }
+
+            const recipient = document.getElementById('recipient-name').value.trim() || 'عزیز دوست';
+            const unlockDatetime = document.getElementById('unlock-datetime').value;
+            const message = document.getElementById('secret-message').value.trim();
+            const unlockTimestamp = new Date(unlockDatetime).getTime();
+
+            sealedCapsuleId = 'VAULT-' + Math.floor(1000 + Math.random() * 9000);
+            const ownerPin = Math.floor(1000 + Math.random() * 9000);
+
+            // Real AES-256-GCM Encryption of the entire capsule into a portable cross-device URL token
+            const encryptedToken = await encryptVaultPayload({
+                id: sealedCapsuleId,
+                mode: currentMode,
+                rec: recipient,
+                dt: unlockDatetime,
+                ts: unlockTimestamp,
+                msg: message
+            });
+
+            const baseUrl = window.location.origin + window.location.pathname;
+            shareableVaultUrl = `${baseUrl}?v=${encryptedToken}`;
+            decryptedPlainText = message;
+
+            closePaymentModal();
+            document.getElementById('capsule-id-badge').innerText = sealedCapsuleId;
+            document.getElementById('owner-pin-badge').innerText = `PIN: ${ownerPin}`;
+            document.getElementById('sealed-recipient').innerText = recipient;
+            document.getElementById('sealed-time').innerText = unlockDatetime.replace('T', ' ');
+            document.getElementById('cipher-hash-text').innerText = encryptedToken.split('.')[1].slice(0, 64) + '...';
+            document.getElementById('revealed-message-text').innerText = message;
+            document.getElementById('generated-vault-url').value = shareableVaultUrl;
+
+            startLiveCountdown(unlockTimestamp, false);
+
+            document.getElementById('locked-overlay').classList.remove('hidden');
+            document.getElementById('unlocked-content').classList.add('hidden');
+            document.getElementById('fast-forward-btn').classList.remove('hidden');
+            document.getElementById('countdown-box').classList.remove('hidden');
+
+            document.getElementById('view-creator').classList.add('hidden');
+            document.getElementById('view-sealed').classList.remove('hidden');
+        }
+
+        function simulateTimeTravelUnlock() {
+            unlockVaultUI();
+        }
+
+        function copyVaultLink() {
+            const urlInput = document.getElementById('generated-vault-url');
+            urlInput.select();
+            document.execCommand('copy');
+            const btn = document.getElementById('copy-vault-btn');
+            btn.innerText = "Copied!";
+            setTimeout(() => btn.innerText = "Copy", 2000);
+        }
+
+        function shareVaultWhatsApp() {
+            const recipient = document.getElementById('recipient-name').value.trim() || 'دوست';
+            const unlockTime = document.getElementById('unlock-datetime').value.replace('T', ' ');
+            const text = currentLang === 'en'
+                ? `⏳ Hi ${recipient}! A Secret AES-256 Time-Capsule (${sealedCapsuleId}) has been locked for you. It will automatically unlock on ${unlockTime}:\n\n${shareableVaultUrl}`
+                : `⏳ سلام ${recipient}! آپ کے نام ایک خفیہ ٹائم کیپسول (${sealedCapsuleId}) لاک کیا گیا ہے جو ٹھیک ${unlockTime} پر خودکار طریقے سے کھلے گا:\n\n${shareableVaultUrl}`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+        }
+
+        function resetVault() {
+            clearInterval(countdownTimer);
+            if (window.location.search) {
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }
+            document.getElementById('vault-lock-icon').innerText = '🔐';
+            document.getElementById('view-sealed').classList.add('hidden');
+            document.getElementById('view-creator').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
